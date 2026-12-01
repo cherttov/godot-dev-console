@@ -383,5 +383,27 @@ public static class DevConsole
 		}
 		set => GetConsole()?.Set("selection_highlight", value);
 	}
+
+	public static int LineSpacing
+	{
+		get
+		{
+			var console = GetConsole();
+			if (console != null) return console.Get("line_spacing").AsInt32();
+			return ProjectSettings.GetSetting("dev_console/theme/line_spacing", 2).AsInt32();
+		}
+		set => GetConsole()?.Set("line_spacing", value);
+	}
+
+	public static int CharacterSpacing
+	{
+		get
+		{
+			var console = GetConsole();
+			if (console != null) return console.Get("character_spacing").AsInt32();
+			return ProjectSettings.GetSetting("dev_console/theme/character_spacing", 0).AsInt32();
+		}
+		set => GetConsole()?.Set("character_spacing", value);
+	}
 	#endregion
 }
