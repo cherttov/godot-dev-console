@@ -405,5 +405,16 @@ public static class DevConsole
 		}
 		set => GetConsole()?.Set("character_spacing", value);
 	}
+
+	public static Color ResizeAnchorColor
+	{
+		get
+		{
+			var console = GetConsole();
+			if (console != null) return console.Get("resize_anchor_color").AsColor();
+			return ProjectSettings.GetSetting("dev_console/theme/resize_anchor_color", new Color(0.8f, 0.8f, 0.8f, 1.0f)).AsColor();
+		}
+		set => GetConsole()?.Set("resize_anchor_color", value);
+	}
 	#endregion
 }
