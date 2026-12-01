@@ -63,6 +63,8 @@ var _keep_topmost := true
 var _toggle_keybind := ToggleKey.QUOTE_LEFT
 var _close_on_escape := true
 var _autocomplete := true
+var _line_spacing := 2
+var _char_spacing := 0
 
 # Cached theme
 const DARKENED_ALPHA_MULTIPLIER := 0.6
@@ -91,6 +93,7 @@ var _sb_resize_anchor: StyleBoxFlat
 var _sb_scroll: StyleBoxFlat
 var _sb_grabber: StyleBoxFlat
 var _sb_grabber_hl: StyleBoxFlat
+var _font_variation: FontVariation
 
 # ============ Init ============
 func _ready() -> void:
@@ -537,6 +540,16 @@ func set_scrollbar_grabber_hover(value: Color) -> void:
 	_scrollbar_grabber_hover = value
 	if _sb_grabber_hl: _sb_grabber_hl.bg_color = value
 
+func set_line_spacing(value: int) -> void:
+	_line_spacing = maxi(value, 0)
+	if is_instance_valid(control):
+		control.theme.set_constant("line_separation", "RichTextLabel", _line_spacing)
+
+func set_char_spacing(value: int) -> void:
+	_char_spacing = value
+	if _font_variation:
+		_font_variation.spacing_glyph = value
+
 # ============ Helpers ============
 func _focus_input(clear: bool = false) -> void:
 	if clear:
@@ -732,11 +745,14 @@ func _generate_theme() -> Theme:
 	var theme := Theme.new()
 	var font := load("res://addons/dev-console/font/CascadiaMono-Regular.ttf") as FontFile
 	if font:
-		theme.default_font = font
-		theme.default_font_size = 14
 		font.hinting = TextServer.HINTING_LIGHT
 		font.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_AUTO
 		font.generate_mipmaps = false
+		_font_variation = FontVariation.new()
+		_font_variation.base_font = font
+		_font_variation.spacing_glyph = _char_spacing
+		theme.default_font = _font_variation
+		theme.default_font_size = 14
 	
 	# BackgroundPanel Style (Custom Type Variation of Panel)
 	theme.add_type("BackgroundPanel")
@@ -806,7 +822,7 @@ func _generate_theme() -> Theme:
 	
 	# RichTextLabel Style
 	theme.set_color("selection_color", "RichTextLabel", _selection_highlight)
-	theme.set_constant("line_separation", "RichTextLabel", 2)
+	theme.set_constant("line_separation", "RichTextLabel", _line_spacing)
 	theme.set_constant("paragraph_separation", "RichTextLabel", 0)
 	var sb_rtl_normal := StyleBoxEmpty.new()
 	sb_rtl_normal.content_margin_top = 2.0

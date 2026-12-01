@@ -46,6 +46,8 @@ func _ready() -> void:
 		_console.set_scrollbar_background(scrollbar_background)
 		_console.set_scrollbar_grabber_normal(scrollbar_grabber_normal)
 		_console.set_scrollbar_grabber_hover(scrollbar_grabber_hover)
+		_console.set_line_spacing(line_spacing)
+		_console.set_char_spacing(character_spacing)
 		
 		for call in _pending_calls: call.call()
 		_pending_calls.clear()
@@ -252,3 +254,13 @@ var scrollbar_grabber_hover: Color = ProjectSettings.get_setting("dev_console/th
 	set(value):
 		scrollbar_grabber_hover = value
 		_defer_or_call(func(): _console.set_scrollbar_grabber_hover(value))
+
+var line_spacing: int = ProjectSettings.get_setting("dev_console/theme/line_spacing", 2):
+	set(value):
+		line_spacing = value
+		_defer_or_call(func(): _console.set_line_spacing(value))
+
+var character_spacing: int = ProjectSettings.get_setting("dev_console/theme/character_spacing", 0):
+	set(value):
+		character_spacing = value
+		_defer_or_call(func(): _console.set_char_spacing(value))

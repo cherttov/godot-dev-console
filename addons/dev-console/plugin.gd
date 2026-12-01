@@ -64,7 +64,7 @@ var PLUGIN_SETTINGS := {
 	},
 	"dev_console/theme/scrollbar_grabber_corner_radius": {
 		"default": 0,
-		"info": {"type": TYPE_INT, "hint": PROPERTY_HINT_RANGE, "hint_string": "0, 6, 1"}
+		"info": {"type": TYPE_INT, "hint": PROPERTY_HINT_RANGE, "hint_string": "0,6,1"}
 	},
 	"dev_console/theme/scrollbar_background": {
 		"default": Color(0.0, 0.0, 0.0, 0.1),
@@ -77,7 +77,15 @@ var PLUGIN_SETTINGS := {
 	"dev_console/theme/scrollbar_grabber_hover": {
 		"default": Color(0.4, 0.4, 0.4, 0.8),
 		"info": {"type": TYPE_COLOR}
-	}
+	},
+	"dev_console/theme/line_spacing": {
+		"default": 2,
+		"info": {"type": TYPE_INT, "hint": PROPERTY_HINT_RANGE, "hint_string": "0,8,1"}
+	},
+	"dev_console/theme/character_spacing": {
+		"default": 0,
+		"info": {"type": TYPE_INT, "hint": PROPERTY_HINT_RANGE, "hint_string": "-2,4,1"}
+	},
 }
 
 # ========== Godot Startup & Enable/Disable ==========
