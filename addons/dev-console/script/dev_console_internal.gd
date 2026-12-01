@@ -82,6 +82,7 @@ var _scrollbar_grabber_corner_radius := 0
 var _scrollbar_bg := Color(0.0, 0.0, 0.0, 0.1)
 var _scrollbar_grabber_normal := Color(0.4, 0.4, 0.4, 0.6)
 var _scrollbar_grabber_hover := Color(0.4, 0.4, 0.4, 0.8)
+var _resize_anchor_clr := Color(0.8, 0.8, 0.8, 1.0)
 
 var _sb_btn_normal: StyleBoxFlat
 var _sb_btn_hover: StyleBoxFlat
@@ -550,6 +551,11 @@ func set_char_spacing(value: int) -> void:
 	if _font_variation:
 		_font_variation.spacing_glyph = value
 
+func set_resize_anchor_color(value: Color) -> void:
+	_resize_anchor_clr = value
+	if _sb_resize_anchor:
+		_sb_resize_anchor.border_color = value
+
 # ============ Helpers ============
 func _focus_input(clear: bool = false) -> void:
 	if clear:
@@ -832,6 +838,7 @@ func _generate_theme() -> Theme:
 	# ResizeAnchor Style
 	_sb_resize_anchor = StyleBoxFlat.new()
 	_sb_resize_anchor.bg_color = Color(0, 0, 0, 0)
+	_sb_resize_anchor.border_color = _resize_anchor_clr
 	_sb_resize_anchor.border_width_right = 2
 	_sb_resize_anchor.border_width_bottom = 2
 	_sb_resize_anchor.corner_radius_bottom_right = _corner_radius

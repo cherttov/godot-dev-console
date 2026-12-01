@@ -86,6 +86,10 @@ var PLUGIN_SETTINGS := {
 		"default": 0,
 		"info": {"type": TYPE_INT, "hint": PROPERTY_HINT_RANGE, "hint_string": "-2,4,1"}
 	},
+	"dev_console/theme/resize_anchor_color": {
+		"default": Color(0.8, 0.8, 0.8, 1.0),
+		"info": {"type": TYPE_COLOR}
+	}
 }
 
 # ========== Godot Startup & Enable/Disable ==========

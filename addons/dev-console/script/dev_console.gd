@@ -48,6 +48,7 @@ func _ready() -> void:
 		_console.set_scrollbar_grabber_hover(scrollbar_grabber_hover)
 		_console.set_line_spacing(line_spacing)
 		_console.set_char_spacing(character_spacing)
+		_console.set_resize_anchor_color(resize_anchor_color)
 		
 		for call in _pending_calls: call.call()
 		_pending_calls.clear()
@@ -264,3 +265,8 @@ var character_spacing: int = ProjectSettings.get_setting("dev_console/theme/char
 	set(value):
 		character_spacing = value
 		_defer_or_call(func(): _console.set_char_spacing(value))
+
+var resize_anchor_color: Color = ProjectSettings.get_setting("dev_console/theme/resize_anchor_color", Color(0.8, 0.8, 0.8, 1.0)):
+	set(value):
+		resize_anchor_color = value
+		_defer_or_call(func(): _console.set_resize_anchor_color(value))
