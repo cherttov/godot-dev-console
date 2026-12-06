@@ -427,5 +427,16 @@ public static class DevConsole
 		}
 		set => GetConsole()?.Set("custom_font", value);
 	}
+
+	public static int FontSize
+	{
+		get
+		{
+			var console = GetConsole();
+			if (console != null) return console.Get("font_size").AsInt32();
+			return ProjectSettings.GetSetting("dev_console/theme/font_size", 14).AsInt32();
+		}
+		set => GetConsole()?.Set("font_size", value);
+	}
 	#endregion
 }
