@@ -14,7 +14,7 @@ enum ToggleKey {
 # UI References
 var control: Control
 var header_panel: Panel
-var title_label: Label
+var window_title: Label
 var close_btn: Button
 var output_rtl: RichTextLabel
 var input_container: MarginContainer
@@ -54,7 +54,7 @@ const TOGGLE_KEYS := {
 	ToggleKey.F4: KEY_F4,
 	ToggleKey.F5: KEY_F5
 }
-var _title_label := "CONSOLE"
+var _window_title := "CONSOLE"
 var _use_def_cmds := true
 var _use_command_history := true
 var _view_def_cmds := true
@@ -413,9 +413,9 @@ func _on_viewport_size_changed() -> void:
 	control.position = _clamp_pos(control.position, control.size)
 
 # ============ Property Setters/Getters ============
-func set_title_label(value: String) -> void:
-	_title_label = value
-	if is_node_ready(): title_label.text = _title_label
+func set_window_title(value: String) -> void:
+	_window_title = value
+	if is_node_ready(): window_title.text = _window_title
 
 func set_use_default_commands(value: bool) -> void:
 	_use_def_cmds = value
@@ -492,8 +492,8 @@ func set_corner_radius(value: int) -> void:
 
 func set_primary_text_color(value: Color) -> void:
 	_primary_text_clr = value
-	if is_instance_valid(title_label):
-		title_label.add_theme_color_override("font_color", value)
+	if is_instance_valid(window_title):
+		window_title.add_theme_color_override("font_color", value)
 	if is_instance_valid(close_btn):
 		close_btn.add_theme_color_override("font_color", value)
 		close_btn.add_theme_color_override("font_hover_color", value)
@@ -680,14 +680,14 @@ func _generate_ui() -> void:
 	title_margin.add_theme_constant_override("margin_left", 6)
 	hbox.add_child(title_margin)
 	
-	# Title Label
-	title_label = Label.new()
-	title_label.name = "TitleLabel"
-	title_label.unique_name_in_owner = true
-	title_label.text = "CONSOLE"
-	title_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	title_label.add_theme_font_size_override("font_size", 15)
-	title_margin.add_child(title_label)
+	# Window Title Label
+	window_title = Label.new()
+	window_title.name = "TitleLabel"
+	window_title.unique_name_in_owner = true
+	window_title.text = "CONSOLE"
+	window_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	window_title.add_theme_font_size_override("font_size", 15)
+	title_margin.add_child(window_title)
 	
 	# Close button
 	close_btn = Button.new()

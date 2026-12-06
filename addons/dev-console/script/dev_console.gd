@@ -21,7 +21,7 @@ func _ready() -> void:
 		_console_ready = true
 		
 		# Pass initial config & theme to internals
-		_console.set_title_label(title_label)
+		_console.set_window_title(window_title)
 		_console.set_use_default_commands(use_default_commands)
 		_console.set_use_command_history(use_command_history)
 		_console.set_view_default_commands(view_default_commands)
@@ -132,10 +132,10 @@ var visible := false:
 		_defer_or_call(func(): _console.visible = value)
 
 # Configuration
-var title_label: String = ProjectSettings.get_setting("dev_console/configuration/title_label", "CONSOLE"):
+var window_title: String = ProjectSettings.get_setting("dev_console/configuration/window_title", "CONSOLE"):
 	set(value):
-		title_label = value
-		_defer_or_call(func(): _console.set_title_label(value))
+		window_title = value
+		_defer_or_call(func(): _console.set_window_title(value))
 
 var use_default_commands: bool = ProjectSettings.get_setting("dev_console/configuration/use_default_commands", true):
 	set(value):

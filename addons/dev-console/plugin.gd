@@ -4,7 +4,7 @@ extends EditorPlugin
 const AUTOLOAD_NAME := "DevConsole"
 const AUTOLOAD_PATH := "res://addons/dev-console/script/dev_console.gd"
 var PLUGIN_SETTINGS := {
-	"dev_console/configuration/title_label": {"default": "CONSOLE"},
+	"dev_console/configuration/window_title": {"default": "CONSOLE"},
 	"dev_console/configuration/use_default_commands": {"default": true},
 	"dev_console/configuration/view_default_commands": {"default": true},
 	"dev_console/configuration/use_command_history": {"default": true},
