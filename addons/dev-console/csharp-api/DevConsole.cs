@@ -416,5 +416,16 @@ public static class DevConsole
 		}
 		set => GetConsole()?.Set("resize_anchor_color", value);
 	}
+
+	public static string CustomFont
+	{
+		get
+		{
+			var console = GetConsole();
+			if (console != null) return console.Get("custom_font").AsString();
+			return ProjectSettings.GetSetting("dev_console/theme/custom_font", "").AsString();
+		}
+		set => GetConsole()?.Set("custom_font", value);
+	}
 	#endregion
 }
