@@ -68,6 +68,8 @@ var _char_spacing := 0
 
 # Cached theme
 const DARKENED_ALPHA_MULTIPLIER := 0.6
+const DEFAULT_FONT_PATH := "res://addons/dev-console/font/CascadiaMono-Regular.ttf"
+
 var _header_bg := Color(0.204, 0.204, 0.204, 1.0)
 var _output_bg := Color(0.137, 0.137, 0.137, 1.0)
 var _input_bg := Color(0.114, 0.114, 0.114, 1.0)
@@ -83,6 +85,7 @@ var _scrollbar_bg := Color(0.0, 0.0, 0.0, 0.1)
 var _scrollbar_grabber_normal := Color(0.4, 0.4, 0.4, 0.6)
 var _scrollbar_grabber_hover := Color(0.4, 0.4, 0.4, 0.8)
 var _resize_anchor_clr := Color(0.8, 0.8, 0.8, 1.0)
+var _custom_font := ""
 
 var _sb_btn_normal: StyleBoxFlat
 var _sb_btn_hover: StyleBoxFlat
@@ -556,6 +559,13 @@ func set_resize_anchor_color(value: Color) -> void:
 	if _sb_resize_anchor:
 		_sb_resize_anchor.border_color = value
 
+func set_custom_font(value: String) -> void:
+	_custom_font = value
+	if _font_variation:
+		var font := _load_font(value)
+		if font:
+			_font_variation.base_font = font
+
 # ============ Helpers ============
 func _focus_input(clear: bool = false) -> void:
 	if clear:
@@ -610,6 +620,21 @@ func _compute_default_window_size() -> Vector2:
 func _get_formatted(text: String, format: String, escape: bool = true) -> String:
 	var clean := text.replace("[", "[lb]") if escape else text
 	return format % clean + ("" if clean.ends_with("\n") else "\n")
+
+func _load_font(path: String) -> Font:
+	var font: Font = null
+	if not path.is_empty():
+		if ResourceLoader.exists(path):
+			font = load(path) as Font
+		if font == null:
+			push_warning("DevConsole: Failed to load custom font at '%s'. Falling back to default." % path)
+	if font == null:
+		font = load(DEFAULT_FONT_PATH) as Font
+	if font is FontFile:
+		font.hinting = TextServer.HINTING_LIGHT
+		font.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_AUTO
+		font.generate_mipmaps = false
+	return font
 
 # ============ UI Setup ============
 func _generate_ui() -> void:
@@ -749,11 +774,8 @@ func _generate_ui() -> void:
 
 func _generate_theme() -> Theme:
 	var theme := Theme.new()
-	var font := load("res://addons/dev-console/font/CascadiaMono-Regular.ttf") as FontFile
+	var font := _load_font(_custom_font)
 	if font:
-		font.hinting = TextServer.HINTING_LIGHT
-		font.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_AUTO
-		font.generate_mipmaps = false
 		_font_variation = FontVariation.new()
 		_font_variation.base_font = font
 		_font_variation.spacing_glyph = _char_spacing

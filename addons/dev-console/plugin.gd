@@ -89,6 +89,10 @@ var PLUGIN_SETTINGS := {
 	"dev_console/theme/resize_anchor_color": {
 		"default": Color(0.8, 0.8, 0.8, 1.0),
 		"info": {"type": TYPE_COLOR}
+	},
+	"dev_console/theme/custom_font": {
+		"default": "",
+		"info": {"type": TYPE_STRING, "hint": PROPERTY_HINT_FILE, "hint_string": "*.ttf,*.otf,*.woff,*.woff2,*.fnt,*.font,*.tres,*.res"}
 	}
 }
 
