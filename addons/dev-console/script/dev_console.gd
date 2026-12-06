@@ -34,8 +34,23 @@ func _ready() -> void:
 		_console.set_alpha(alpha)
 		_console.set_header_background(header_background)
 		_console.set_output_background(output_background)
-		_console.set_selection_highlight(selection_highlight)
 		_console.set_input_background(input_background)
+		_console.set_corner_radius(corner_radius)
+		_console.set_primary_text_color(primary_text)
+		_console.set_secondary_text_color(secondary_text)
+		_console.set_warning_color(warning_text)
+		_console.set_error_color(error_text)
+		_console.set_signal_color(signal_text)
+		_console.set_selection_highlight(selection_highlight)
+		_console.set_scrollbar_grabber_corner_radius(scrollbar_grabber_corner_radius)
+		_console.set_scrollbar_background(scrollbar_background)
+		_console.set_scrollbar_grabber_normal(scrollbar_grabber_normal)
+		_console.set_scrollbar_grabber_hover(scrollbar_grabber_hover)
+		_console.set_line_spacing(line_spacing)
+		_console.set_char_spacing(character_spacing)
+		_console.set_resize_anchor_color(resize_anchor_color)
+		_console.set_custom_font(custom_font)
+		_console.set_font_size(font_size)
 		
 		for call in _pending_calls: call.call()
 		_pending_calls.clear()
@@ -183,12 +198,87 @@ var output_background: Color = ProjectSettings.get_setting("dev_console/theme/ou
 		output_background = value
 		_defer_or_call(func(): _console.set_output_background(value))
 
+var input_background: Color = ProjectSettings.get_setting("dev_console/theme/input_background", Color(0.114, 0.114, 0.114, 1.0)):
+	set(value):
+		input_background = value
+		_defer_or_call(func(): _console.set_input_background(value))
+
+var corner_radius: int = ProjectSettings.get_setting("dev_console/theme/corner_radius", 0):
+	set(value):
+		corner_radius = value
+		_defer_or_call(func(): _console.set_corner_radius(value))
+
+var primary_text: Color = ProjectSettings.get_setting("dev_console/theme/primary_text", Color(1.0, 1.0, 1.0, 1.0)):
+	set(value):
+		primary_text = value
+		_defer_or_call(func(): _console.set_primary_text_color(value))
+
+var secondary_text: Color = ProjectSettings.get_setting("dev_console/theme/secondary_text", Color(0.745, 0.745, 0.745, 1.0)):
+	set(value):
+		secondary_text = value
+		_defer_or_call(func(): _console.set_secondary_text_color(value))
+
+var warning_text: Color = ProjectSettings.get_setting("dev_console/theme/warning_text", Color(1.0, 0.647, 0.0, 1.0)):
+	set(value):
+		warning_text = value
+		_defer_or_call(func(): _console.set_warning_color(value))
+
+var error_text: Color = ProjectSettings.get_setting("dev_console/theme/error_text", Color(1.0, 0.0, 0.0, 1.0)):
+	set(value):
+		error_text = value
+		_defer_or_call(func(): _console.set_error_color(value))
+
+var signal_text: Color = ProjectSettings.get_setting("dev_console/theme/signal_text", Color(0.0, 1.0, 1.0, 1.0)):
+	set(value):
+		signal_text = value
+		_defer_or_call(func(): _console.set_signal_color(value))
+
 var selection_highlight: Color = ProjectSettings.get_setting("dev_console/theme/selection_highlight", Color(0.204, 0.204, 0.204, 0.878)):
 	set(value):
 		selection_highlight = value
 		_defer_or_call(func(): _console.set_selection_highlight(value))
 
-var input_background: Color = ProjectSettings.get_setting("dev_console/theme/input_background", Color(0.114, 0.114, 0.114, 1.0)):
+var scrollbar_grabber_corner_radius: int = ProjectSettings.get_setting("dev_console/theme/scrollbar_grabber_corner_radius", 0):
 	set(value):
-		input_background = value
-		_defer_or_call(func(): _console.set_input_background(value))
+		scrollbar_grabber_corner_radius = value
+		_defer_or_call(func(): _console.set_scrollbar_grabber_corner_radius(value))
+
+var scrollbar_background: Color = ProjectSettings.get_setting("dev_console/theme/scrollbar_background", Color(0.0, 0.0, 0.0, 0.1)):
+	set(value):
+		scrollbar_background = value
+		_defer_or_call(func(): _console.set_scrollbar_background(value))
+
+var scrollbar_grabber_normal: Color = ProjectSettings.get_setting("dev_console/theme/scrollbar_grabber_normal", Color(0.4, 0.4, 0.4, 0.6)):
+	set(value):
+		scrollbar_grabber_normal = value
+		_defer_or_call(func(): _console.set_scrollbar_grabber_normal(value))
+
+var scrollbar_grabber_hover: Color = ProjectSettings.get_setting("dev_console/theme/scrollbar_grabber_hover", Color(0.4, 0.4, 0.4, 0.8)):
+	set(value):
+		scrollbar_grabber_hover = value
+		_defer_or_call(func(): _console.set_scrollbar_grabber_hover(value))
+
+var line_spacing: int = ProjectSettings.get_setting("dev_console/theme/line_spacing", 2):
+	set(value):
+		line_spacing = value
+		_defer_or_call(func(): _console.set_line_spacing(value))
+
+var character_spacing: int = ProjectSettings.get_setting("dev_console/theme/character_spacing", 0):
+	set(value):
+		character_spacing = value
+		_defer_or_call(func(): _console.set_char_spacing(value))
+
+var resize_anchor_color: Color = ProjectSettings.get_setting("dev_console/theme/resize_anchor_color", Color(0.8, 0.8, 0.8, 1.0)):
+	set(value):
+		resize_anchor_color = value
+		_defer_or_call(func(): _console.set_resize_anchor_color(value))
+
+var custom_font: String = ProjectSettings.get_setting("dev_console/theme/custom_font", ""):
+	set(value):
+		custom_font = value
+		_defer_or_call(func(): _console.set_custom_font(value))
+
+var font_size: int = ProjectSettings.get_setting("dev_console/theme/font_size", 14):
+	set(value):
+		font_size = value
+		_defer_or_call(func(): _console.set_font_size(value))

@@ -296,6 +296,83 @@ public static class DevConsole
 		set => GetConsole()?.Set("output_background", value);
 	}
 
+	public static Color InputBackground
+	{
+		get
+		{
+			var console = GetConsole();
+			if (console != null) return console.Get("input_background").AsColor();
+			return ProjectSettings.GetSetting("dev_console/theme/input_background", new Color(0.114f, 0.114f, 0.114f, 1.0f)).AsColor();
+		}
+		set => GetConsole()?.Set("input_background", value);
+	}
+
+	public static int CornerRadius
+	{
+		get
+		{
+			var console = GetConsole();
+			if (console != null) return console.Get("corner_radius").AsInt16();
+			return ProjectSettings.GetSetting("dev_console/theme/corner_radius", 0).AsInt16();
+		}
+		set => GetConsole()?.Set("corner_radius", value);
+	}
+
+	public static Color PrimaryText
+	{
+		get
+		{
+			var console = GetConsole();
+			if (console != null) return console.Get("primary_text").AsColor();
+			return ProjectSettings.GetSetting("dev_console/theme/primary_text", new Color(1f, 1f, 1f, 1f)).AsColor();
+		}
+		set => GetConsole()?.Set("primary_text", value);
+	}
+
+	public static Color SecondaryText
+	{
+		get
+		{
+			var console = GetConsole();
+			if (console != null) return console.Get("secondary_text").AsColor();
+			return ProjectSettings.GetSetting("dev_console/theme/secondary_text", new Color(0.745f, 0.745f, 0.745f, 1f)).AsColor();
+		}
+		set => GetConsole()?.Set("secondary_text", value);
+	}
+
+	public static Color WarningText
+	{
+		get
+		{
+			var console = GetConsole();
+			if (console != null) return console.Get("warning_text").AsColor();
+			return ProjectSettings.GetSetting("dev_console/theme/warning_text", new Color(1f, 0.647f, 0f, 1f)).AsColor();
+		}
+		set => GetConsole()?.Set("warning_text", value);
+	}
+
+	public static Color ErrorText
+	{
+		get
+		{
+			var console = GetConsole();
+			if (console != null) return console.Get("error_text").AsColor();
+			return ProjectSettings.GetSetting("dev_console/theme/error_text", new Color(1f, 0f, 0f, 1f)).AsColor();
+		}
+		set => GetConsole()?.Set("error_text", value);
+	}
+
+	public static Color SignalText
+	{
+		get
+		{
+			var console = GetConsole();
+			if (console != null) return console.Get("signal_text").AsColor();
+			return ProjectSettings.GetSetting("dev_console/theme/signal_text", new Color(0f, 1f, 1f, 1f)).AsColor();
+		}
+		set => GetConsole()?.Set("signal_text", value);
+	}
+
 	public static Color SelectionHighlight
 	{
 		get
@@ -307,15 +384,59 @@ public static class DevConsole
 		set => GetConsole()?.Set("selection_highlight", value);
 	}
 
-	public static Color InputBackground
+	public static int LineSpacing
 	{
 		get
 		{
 			var console = GetConsole();
-			if (console != null) return console.Get("input_background").AsColor();
-			return ProjectSettings.GetSetting("dev_console/theme/input_background", new Color(0.114f, 0.114f, 0.114f, 1.0f)).AsColor();
+			if (console != null) return console.Get("line_spacing").AsInt32();
+			return ProjectSettings.GetSetting("dev_console/theme/line_spacing", 2).AsInt32();
 		}
-		set => GetConsole()?.Set("input_background", value);
+		set => GetConsole()?.Set("line_spacing", value);
+	}
+
+	public static int CharacterSpacing
+	{
+		get
+		{
+			var console = GetConsole();
+			if (console != null) return console.Get("character_spacing").AsInt32();
+			return ProjectSettings.GetSetting("dev_console/theme/character_spacing", 0).AsInt32();
+		}
+		set => GetConsole()?.Set("character_spacing", value);
+	}
+
+	public static Color ResizeAnchorColor
+	{
+		get
+		{
+			var console = GetConsole();
+			if (console != null) return console.Get("resize_anchor_color").AsColor();
+			return ProjectSettings.GetSetting("dev_console/theme/resize_anchor_color", new Color(0.8f, 0.8f, 0.8f, 1.0f)).AsColor();
+		}
+		set => GetConsole()?.Set("resize_anchor_color", value);
+	}
+
+	public static string CustomFont
+	{
+		get
+		{
+			var console = GetConsole();
+			if (console != null) return console.Get("custom_font").AsString();
+			return ProjectSettings.GetSetting("dev_console/theme/custom_font", "").AsString();
+		}
+		set => GetConsole()?.Set("custom_font", value);
+	}
+
+	public static int FontSize
+	{
+		get
+		{
+			var console = GetConsole();
+			if (console != null) return console.Get("font_size").AsInt32();
+			return ProjectSettings.GetSetting("dev_console/theme/font_size", 14).AsInt32();
+		}
+		set => GetConsole()?.Set("font_size", value);
 	}
 	#endregion
 }

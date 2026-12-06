@@ -32,8 +32,18 @@ There will be the following parameters:
 |`Console Transparency`           | Float *(0.5 to 1.0)*|
 |`Header Background`              | Color               |
 |`Output Background`              | Color               |
-|`Selection Highlight`            | Color               |
 |`Input Background`               | Color               |
+|`Corner Radius`                  | Int *(0 to 6)*      |
+|`Primary Text`                   | Color               |
+|`Secondary Text`                 | Color               |
+|`Warning Text`                   | Color               |
+|`Error Text`                     | Color               |
+|`Signal Text`                    | Color               |
+|`Selection Highlight`            | Color               |
+|`Scrollbar Grabber Corner Radius`| Int *(0 to 6)*      |
+|`Scrollbar Background`           | Color               |
+|`Scrollbar Grabber Normal`       | Color               |
+|`Scrollbar Grabber Hover`        | Color               |
 
 > **Note:** To reset the settings just turn `OFF` and `ON` the plugin
 
@@ -179,8 +189,18 @@ DevConsole.command_autocomplete # bool (default: true)
 DevConsole.alpha # float (default: 0.9, clamped(0.5, 1.0))
 DevConsole.header_background # Color (default: Color(0.204, 0.204, 0.204, 1.0))
 DevConsole.output_background # Color (default: Color(0.137, 0.137, 0.137, 1.0))
-DevConsole.selection_highlight # Color (default: Color(0.204, 0.204, 0.204, 0.878))
 DevConsole.input_background # Color (default: Color(0.114, 0.114, 0.114, 1.0))
+DevConsole.corner_radius # int (default: 0, clamped(0, 6))
+DevConsole.primary_text # Color (default: Color(1.0, 1.0, 1.0, 1.0))
+DevConsole.secondary_text # Color (default: Color(0.745, 0.745, 0.745, 1.0))
+DevConsole.warning_text # Color (default: Color(1.0, 0.647, 0.0, 1.0))
+DevConsole.error_text # Color (default: Color(1.0, 0.0, 0.0, 1.0))
+DevConsole.signal_text # Color (default: Color(0.0, 1.0, 1.0, 1.0))
+DevConsole.selection_highlight # Color (default: Color(0.204, 0.204, 0.204, 0.878))
+DevConsole.scrollbar_grabber_corner_radius # int (default: 0, clamped(0, 6))
+DevConsole.scrollbar_background # Color (default: Color(0.0, 0.0, 0.0, 0.1))
+DevConsole.scrollbar_grabber_normal # Color (default: Color(0.4, 0.4, 0.4, 0.6))
+DevConsole.scrollbar_grabber_hover # Color (default: Color(0.4, 0.4, 0.4, 0.8))
 ```
 
 ## Usage (C#) ##

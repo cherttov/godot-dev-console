@@ -17,6 +17,7 @@ var header_panel: Panel
 var title_label: Label
 var close_btn: Button
 var output_rtl: RichTextLabel
+var input_container: MarginContainer
 var input_line: LineEdit
 var auto_line: LineEdit
 var resize_anchor: Panel
@@ -63,16 +64,42 @@ var _keep_topmost := true
 var _toggle_keybind := ToggleKey.QUOTE_LEFT
 var _close_on_escape := true
 var _autocomplete := true
+var _line_spacing := 2
+var _char_spacing := 0
 
 # Cached theme
+const DARKENED_ALPHA_MULTIPLIER := 0.6
+const DEFAULT_FONT_PATH := "res://addons/dev-console/font/CascadiaMono-Regular.ttf"
+
 var _header_bg := Color(0.204, 0.204, 0.204, 1.0)
 var _output_bg := Color(0.137, 0.137, 0.137, 1.0)
-var _selection_highlight := Color(0.204, 0.204, 0.204, 0.878)
 var _input_bg := Color(0.114, 0.114, 0.114, 1.0)
+var _corner_radius := 0
+var _primary_text_clr := Color(1.0, 1.0, 1.0, 1.0)
+var _secondary_text_clr := Color(0.745, 0.745, 0.745, 1.0)
+var _warning_clr := Color(1.0, 0.647, 0.0, 1.0)
+var _error_clr := Color(1.0, 0.0, 0.0, 1.0)
+var _signal_clr := Color(0.0, 1.0, 1.0, 1.0)
+var _selection_highlight := Color(0.204, 0.204, 0.204, 0.878)
+var _scrollbar_grabber_corner_radius := 0
+var _scrollbar_bg := Color(0.0, 0.0, 0.0, 0.1)
+var _scrollbar_grabber_normal := Color(0.4, 0.4, 0.4, 0.6)
+var _scrollbar_grabber_hover := Color(0.4, 0.4, 0.4, 0.8)
+var _resize_anchor_clr := Color(0.8, 0.8, 0.8, 1.0)
+var _custom_font := ""
+var _font_size := 14
 
+var _sb_btn_normal: StyleBoxFlat
+var _sb_btn_hover: StyleBoxFlat
+var _sb_btn_pressed: StyleBoxFlat
 var _sb_header_bg: StyleBoxFlat
 var _sb_output_bg: StyleBoxFlat
 var _sb_input_bg: StyleBoxFlat
+var _sb_resize_anchor: StyleBoxFlat
+var _sb_scroll: StyleBoxFlat
+var _sb_grabber: StyleBoxFlat
+var _sb_grabber_hl: StyleBoxFlat
+var _font_variation: FontVariation
 
 # ============ Init ============
 func _ready() -> void:
@@ -309,12 +336,13 @@ func _help_command() -> void:
 	var list := []
 	var names: Array = _commands.keys()
 	names.sort()
+	var sec_hex := _secondary_text_clr.to_html(false)
 	for cmd: String in names:
 		if !_view_def_cmds and cmd in DEF_COMMANDS: continue
 		var desc: String = _command_descriptions.get(cmd, "")
 		var line := cmd.replace("[", "[lb]")
 		if not desc.is_empty():
-			line += _get_formatted(desc, " [color=#888888][i]- %s[/i][/color]").strip_edges(false, true)
+			line += _get_formatted(desc, " [color=#" + sec_hex + "][i]- %s[/i][/color]").strip_edges(false, true)
 		list.append(line)
 	output_callback("\n".join(list), false)
 
@@ -331,13 +359,22 @@ func _trim_output() -> void:
 	for i in range(maxi(excess, 0)):
 		output_rtl.remove_paragraph(0)
 
-func output_input(text: String) -> void: _append_formatted(text, "[font_size=14][color=gray]> %s[/color][/font_size]")
-func output_error(text: String) -> void: _append_formatted(text, "[color=red]%s[/color]")
-func output_warning(text: String) -> void: _append_formatted(text, "[color=orange]%s[/color]")
-func output_callback(text: String, escape: bool = true) -> void: _append_formatted(text, "%s", escape)
+func output_input(text: String) -> void: 
+	_append_formatted(text, "[color=#" + _secondary_text_clr.to_html(false) + "]> %s[/color]")
+
+func output_error(text: String) -> void: 
+	_append_formatted(text, "[color=#" + _error_clr.to_html(false) + "]%s[/color]")
+
+func output_warning(text: String) -> void: 
+	_append_formatted(text, "[color=#" + _warning_clr.to_html(false) + "]%s[/color]")
+
+func output_callback(text: String, escape: bool = true) -> void: 
+	_append_formatted(text, "%s", escape)
+
 func _output_signal(signal_name: String, args: Array) -> void:
 	var arg_text := ", ".join(args.map(func(a): return str(a)))
-	output_rtl.append_text("[font_size=14][color=cyan]> Signal emitted: " + signal_name.replace("[", "[lb]") + "[/color][/font_size]\n")
+	var sig_hex := _signal_clr.to_html(false)
+	output_rtl.append_text("[color=#" + sig_hex + "]> Signal emitted: " + signal_name.replace("[", "[lb]") + "[/color]\n")
 	output_rtl.append_text(arg_text.replace("[", "[lb]") + "\n")
 	_trim_output()
 
@@ -432,15 +469,109 @@ func set_output_background(value: Color) -> void:
 	_output_bg = value
 	if _sb_output_bg: _sb_output_bg.bg_color = value
 
+func set_input_background(value: Color) -> void:
+	_input_bg = value
+	if _sb_input_bg: _sb_input_bg.bg_color = value
+
+func set_corner_radius(value: int) -> void:
+	_corner_radius = value
+	if _sb_header_bg:
+		_sb_header_bg.corner_radius_top_left = value
+		_sb_header_bg.corner_radius_top_right = value
+	if _sb_input_bg:
+		_sb_input_bg.corner_radius_bottom_left = value
+		_sb_input_bg.corner_radius_bottom_right = value
+	if _sb_resize_anchor:
+		_sb_resize_anchor.corner_radius_bottom_right = value
+	if _sb_btn_normal:
+		_sb_btn_normal.corner_radius_top_right = value
+	if _sb_btn_hover:
+		_sb_btn_hover.corner_radius_top_right = value
+	if _sb_btn_pressed:
+		_sb_btn_pressed.corner_radius_top_right = value
+
+func set_primary_text_color(value: Color) -> void:
+	_primary_text_clr = value
+	if is_instance_valid(title_label):
+		title_label.add_theme_color_override("font_color", value)
+	if is_instance_valid(close_btn):
+		close_btn.add_theme_color_override("font_color", value)
+		close_btn.add_theme_color_override("font_hover_color", value)
+		close_btn.add_theme_color_override("font_pressed_color", value)
+		close_btn.add_theme_color_override("font_focus_color", value)
+	if is_instance_valid(input_line):
+		input_line.add_theme_color_override("font_color", value)
+		input_line.add_theme_color_override("caret_color", value)
+	if is_instance_valid(output_rtl):
+		output_rtl.add_theme_color_override("default_color", value)
+
+func set_secondary_text_color(value: Color) -> void:
+	_secondary_text_clr = value
+	if is_instance_valid(auto_line):
+		auto_line.self_modulate = Color(value, value.a * DARKENED_ALPHA_MULTIPLIER)
+
+func set_warning_color(value: Color) -> void:
+	_warning_clr = value
+
+func set_error_color(value: Color) -> void:
+	_error_clr = value
+
+func set_signal_color(value: Color) -> void:
+	_signal_clr = value
+
 func set_selection_highlight(value: Color) -> void:
 	_selection_highlight = value
 	if is_instance_valid(control):
 		control.theme.set_color("selection_color", "LineEdit", value)
 		control.theme.set_color("selection_color", "RichTextLabel", value)
 
-func set_input_background(value: Color) -> void:
-	_input_bg = value
-	if _sb_input_bg: _sb_input_bg.bg_color = value
+func set_scrollbar_grabber_corner_radius(value: int) -> void:
+	_scrollbar_grabber_corner_radius = maxi(value, 0)
+	for sb in [_sb_grabber, _sb_grabber_hl]:
+		if sb:
+			sb.corner_radius_top_left = _scrollbar_grabber_corner_radius
+			sb.corner_radius_top_right = _scrollbar_grabber_corner_radius
+			sb.corner_radius_bottom_right = _scrollbar_grabber_corner_radius
+			sb.corner_radius_bottom_left = _scrollbar_grabber_corner_radius
+
+func set_scrollbar_background(value: Color) -> void:
+	_scrollbar_bg = value
+	if _sb_scroll: _sb_scroll.bg_color = value
+
+func set_scrollbar_grabber_normal(value: Color) -> void:
+	_scrollbar_grabber_normal = value
+	if _sb_grabber: _sb_grabber.bg_color = value
+
+func set_scrollbar_grabber_hover(value: Color) -> void:
+	_scrollbar_grabber_hover = value
+	if _sb_grabber_hl: _sb_grabber_hl.bg_color = value
+
+func set_line_spacing(value: int) -> void:
+	_line_spacing = maxi(value, 0)
+	if is_instance_valid(control):
+		control.theme.set_constant("line_separation", "RichTextLabel", _line_spacing)
+
+func set_char_spacing(value: int) -> void:
+	_char_spacing = value
+	if _font_variation:
+		_font_variation.spacing_glyph = value
+
+func set_resize_anchor_color(value: Color) -> void:
+	_resize_anchor_clr = value
+	if _sb_resize_anchor:
+		_sb_resize_anchor.border_color = value
+
+func set_custom_font(value: String) -> void:
+	_custom_font = value
+	if _font_variation:
+		var font := _load_font(value)
+		if font:
+			_font_variation.base_font = font
+
+func set_font_size(value: int) -> void:
+	_font_size = maxi(value, 8)
+	if is_instance_valid(control):
+		control.theme.default_font_size = _font_size
 
 # ============ Helpers ============
 func _focus_input(clear: bool = false) -> void:
@@ -496,6 +627,21 @@ func _compute_default_window_size() -> Vector2:
 func _get_formatted(text: String, format: String, escape: bool = true) -> String:
 	var clean := text.replace("[", "[lb]") if escape else text
 	return format % clean + ("" if clean.ends_with("\n") else "\n")
+
+func _load_font(path: String) -> Font:
+	var font: Font = null
+	if not path.is_empty():
+		if ResourceLoader.exists(path):
+			font = load(path) as Font
+		if font == null:
+			push_warning("DevConsole: Failed to load custom font at '%s'. Falling back to default." % path)
+	if font == null:
+		font = load(DEFAULT_FONT_PATH) as Font
+	if font is FontFile:
+		font.hinting = TextServer.HINTING_LIGHT
+		font.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_AUTO
+		font.generate_mipmaps = false
+	return font
 
 # ============ UI Setup ============
 func _generate_ui() -> void:
@@ -582,7 +728,7 @@ func _generate_ui() -> void:
 	output_margin.add_child(output_rtl)
 	
 	# Input Container (InputLineEdit/AutocompleteLineEdit)
-	var input_container := Control.new()
+	input_container = MarginContainer.new()
 	input_container.name = "InputContainer"
 	input_container.size_flags_vertical = Control.SIZE_SHRINK_END
 	vbox.add_child(input_container)
@@ -608,10 +754,8 @@ func _generate_ui() -> void:
 	transparent_sb.bg_color = Color(0, 0, 0, 0)
 	auto_line.add_theme_stylebox_override("read_only", transparent_sb)
 	auto_line.add_theme_stylebox_override("normal", transparent_sb)
+	auto_line.add_theme_color_override("font_uneditable_color", Color.WHITE)
 	input_container.add_child(auto_line)
-	
-	# Set InputContaienr min_size
-	input_container.custom_minimum_size.y = input_line.get_combined_minimum_size().y
 	
 	# Resize Anchor
 	resize_anchor = Panel.new()
@@ -625,22 +769,22 @@ func _generate_ui() -> void:
 	resize_anchor.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	resize_anchor.mouse_default_cursor_shape = Control.CURSOR_FDIAGSIZE
 	resize_anchor.self_modulate = Color(1, 1, 1, 0.7)
-	var sb_anchor := StyleBoxFlat.new()
-	sb_anchor.bg_color = Color(0, 0, 0, 0)
-	sb_anchor.border_width_right = 2
-	sb_anchor.border_width_bottom = 2
-	resize_anchor.add_theme_stylebox_override("panel", sb_anchor)
+	resize_anchor.add_theme_stylebox_override("panel", _sb_resize_anchor)
 	control.add_child(resize_anchor)
+	
+	# Apply initial text colors to all created UI nodes
+	set_primary_text_color(_primary_text_clr)
+	set_secondary_text_color(_secondary_text_clr)
 
 func _generate_theme() -> Theme:
 	var theme := Theme.new()
-	var font := load("res://addons/dev-console/font/CascadiaMono-Regular.ttf") as FontFile
+	var font := _load_font(_custom_font)
 	if font:
-		theme.default_font = font
-		theme.default_font_size = 14
-		font.hinting = TextServer.HINTING_LIGHT
-		font.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_AUTO
-		font.generate_mipmaps = false
+		_font_variation = FontVariation.new()
+		_font_variation.base_font = font
+		_font_variation.spacing_glyph = _char_spacing
+		theme.default_font = _font_variation
+		theme.default_font_size = _font_size
 	
 	# BackgroundPanel Style (Custom Type Variation of Panel)
 	theme.add_type("BackgroundPanel")
@@ -653,25 +797,28 @@ func _generate_theme() -> Theme:
 	theme.add_type("HeaderPanel")
 	theme.set_type_variation("HeaderPanel", "Panel")
 	_sb_header_bg = StyleBoxFlat.new()
+	_sb_header_bg.corner_radius_top_left = _corner_radius
+	_sb_header_bg.corner_radius_top_right = _corner_radius
 	_sb_header_bg.bg_color = _header_bg
 	theme.set_stylebox("panel", "HeaderPanel", _sb_header_bg)
 	
 	# Button Style
-	var sb_btn_normal := StyleBoxFlat.new()
-	sb_btn_normal.content_margin_left = 2.0
-	sb_btn_normal.content_margin_top = 2.0
-	sb_btn_normal.content_margin_right = 0.0
-	sb_btn_normal.content_margin_bottom = 0.0
-	sb_btn_normal.bg_color = Color(0.6, 0.6, 0.6, 0.0)
-	theme.set_stylebox("normal", "Button", sb_btn_normal)
+	_sb_btn_normal = StyleBoxFlat.new()
+	_sb_btn_normal.content_margin_left = 2.0
+	_sb_btn_normal.content_margin_top = 2.0
+	_sb_btn_normal.content_margin_right = 0.0
+	_sb_btn_normal.content_margin_bottom = 0.0
+	_sb_btn_normal.corner_radius_top_right = _corner_radius
+	_sb_btn_normal.bg_color = Color(0.6, 0.6, 0.6, 0.0)
+	theme.set_stylebox("normal", "Button", _sb_btn_normal)
 	
-	var sb_btn_hover := sb_btn_normal.duplicate()
-	sb_btn_hover.bg_color = Color(1.0, 1.0, 1.0, 0.094)
-	theme.set_stylebox("hover", "Button", sb_btn_hover)
+	_sb_btn_hover = _sb_btn_normal.duplicate()
+	_sb_btn_hover.bg_color = Color(1.0, 1.0, 1.0, 0.094)
+	theme.set_stylebox("hover", "Button", _sb_btn_hover)
 	
-	var sb_btn_pressed := sb_btn_normal.duplicate()
-	sb_btn_pressed.bg_color = Color(1.0, 1.0, 1.0, 0.047)
-	theme.set_stylebox("pressed", "Button", sb_btn_pressed)
+	_sb_btn_pressed = _sb_btn_normal.duplicate()
+	_sb_btn_pressed.bg_color = Color(1.0, 1.0, 1.0, 0.047)
+	theme.set_stylebox("pressed", "Button", _sb_btn_pressed)
 	
 	# LineEdit Style
 	theme.set_color("selection_color", "LineEdit", _selection_highlight)
@@ -679,16 +826,47 @@ func _generate_theme() -> Theme:
 	_sb_input_bg.bg_color = _input_bg
 	_sb_input_bg.content_margin_left = 3.0
 	_sb_input_bg.content_margin_right = 6.0 # resize_anchor right border + input left padding
+	_sb_input_bg.corner_radius_bottom_left = _corner_radius
+	_sb_input_bg.corner_radius_bottom_right = _corner_radius
 	theme.set_stylebox("focus", "LineEdit", _sb_input_bg)
 	theme.set_stylebox("normal", "LineEdit", _sb_input_bg)
 	
+	# VScrollBar Style
+	_sb_scroll = StyleBoxFlat.new()
+	_sb_scroll.bg_color = _scrollbar_bg
+	_sb_scroll.content_margin_left = 4.0
+	_sb_scroll.content_margin_right = 4.0
+	theme.set_stylebox("scroll", "VScrollBar", _sb_scroll)
+	theme.set_stylebox("scroll_focus", "VScrollBar", _sb_scroll)
+	
+	_sb_grabber = StyleBoxFlat.new()
+	_sb_grabber.bg_color = Color(0.4, 0.4, 0.4, 0.6)
+	_sb_grabber.corner_radius_top_left = _scrollbar_grabber_corner_radius
+	_sb_grabber.corner_radius_top_right = _scrollbar_grabber_corner_radius
+	_sb_grabber.corner_radius_bottom_right = _scrollbar_grabber_corner_radius
+	_sb_grabber.corner_radius_bottom_left = _scrollbar_grabber_corner_radius
+	theme.set_stylebox("grabber", "VScrollBar", _sb_grabber)
+
+	_sb_grabber_hl = _sb_grabber.duplicate()
+	_sb_grabber_hl.bg_color = _scrollbar_grabber_hover
+	theme.set_stylebox("grabber_highlight", "VScrollBar", _sb_grabber_hl)
+	theme.set_stylebox("grabber_pressed", "VScrollBar", _sb_grabber_hl)
+	
 	# RichTextLabel Style
 	theme.set_color("selection_color", "RichTextLabel", _selection_highlight)
-	theme.set_constant("line_separation", "RichTextLabel", 2)
+	theme.set_constant("line_separation", "RichTextLabel", _line_spacing)
 	theme.set_constant("paragraph_separation", "RichTextLabel", 0)
 	var sb_rtl_normal := StyleBoxEmpty.new()
 	sb_rtl_normal.content_margin_top = 2.0
 	sb_rtl_normal.content_margin_bottom = 2.0
 	theme.set_stylebox("normal", "RichTextLabel", sb_rtl_normal)
+	
+	# ResizeAnchor Style
+	_sb_resize_anchor = StyleBoxFlat.new()
+	_sb_resize_anchor.bg_color = Color(0, 0, 0, 0)
+	_sb_resize_anchor.border_color = _resize_anchor_clr
+	_sb_resize_anchor.border_width_right = 2
+	_sb_resize_anchor.border_width_bottom = 2
+	_sb_resize_anchor.corner_radius_bottom_right = _corner_radius
 	
 	return theme
