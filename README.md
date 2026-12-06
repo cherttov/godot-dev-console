@@ -18,15 +18,15 @@ There will be the following parameters:
 |Parameter                        |Value Type           |
 |---------------------------------|---------------------|
 |`Window Title`                   | String              |
-|`Default Commands`               | Boolean             |
+|`Use Default Commands`           | Boolean             |
 |`View Default Commands`          | Boolean             |
-|`Use History`                    | Boolean             |
+|`Use Command History`            | Boolean             |
 |`Keep Size After Closing`        | Boolean             |
 |`Keep Position After Closing`    | Boolean             |
 |`Keep Topmost`                   | Boolean             |
 |`Debug Only`                     | Boolean             |
 |`Toggle Keybind`                 | Integer *(Enum)*    |
-|`Close On Escape`                | Boolean             |
+|`Close on Escape`                | Boolean             |
 |`Command Autocomplete`           | Boolean             |
 |-                                |-                    |
 |`Console Transparency`           | Float *(0.5 to 1.0)*|
