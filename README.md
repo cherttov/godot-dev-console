@@ -25,7 +25,7 @@ There will be the following parameters:
 |`Keep Position After Closing`    | Boolean             |
 |`Keep Topmost`                   | Boolean             |
 |`Debug Only`                     | Boolean             |
-|`Toggle Keybind`                 | Integer             |
+|`Toggle Keybind`                 | Integer *(Enum)*    |
 |`Close On Escape`                | Boolean             |
 |`Command Autocomplete`           | Boolean             |
 |-                                |-                    |
@@ -44,6 +44,11 @@ There will be the following parameters:
 |`Scrollbar Background`           | Color               |
 |`Scrollbar Grabber Normal`       | Color               |
 |`Scrollbar Grabber Hover`        | Color               |
+|`Line Spacing`					  | Int *(0 to 8)*      |
+|`Character Spacing`			  | Int *(-2 to 4)*     |
+|`Resize Anchor Color`			  | Color               |
+|`Custom Font`					  | String *(FilePath)* |
+|`Font Size`					  | Int *(8 to 16)*     |
 
 > **Note:** To reset the settings just turn `OFF` and `ON` the plugin
 
@@ -201,6 +206,11 @@ DevConsole.scrollbar_grabber_corner_radius # int (default: 0, clamped(0, 6))
 DevConsole.scrollbar_background # Color (default: Color(0.0, 0.0, 0.0, 0.1))
 DevConsole.scrollbar_grabber_normal # Color (default: Color(0.4, 0.4, 0.4, 0.6))
 DevConsole.scrollbar_grabber_hover # Color (default: Color(0.4, 0.4, 0.4, 0.8))
+DevConsole.line_spacing # int (default: 2, clamped(0, 8))
+DevConsole.character_spacing # int (default: 0, clamped(-2,4))
+DevConsole.resize_anchor_color # Color (default: Color(0.8, 0.8, 0.8, 1.0))
+DevConsole.custom_font # String (default: "")
+DevConsole.font_size # int (default: 14, clamped(8, 16))
 ```
 
 ## Usage (C#) ##
