@@ -17,6 +17,7 @@ var header_panel: Panel
 var title_label: Label
 var close_btn: Button
 var output_rtl: RichTextLabel
+var input_container: MarginContainer
 var input_line: LineEdit
 var auto_line: LineEdit
 var resize_anchor: Panel
@@ -86,6 +87,7 @@ var _scrollbar_grabber_normal := Color(0.4, 0.4, 0.4, 0.6)
 var _scrollbar_grabber_hover := Color(0.4, 0.4, 0.4, 0.8)
 var _resize_anchor_clr := Color(0.8, 0.8, 0.8, 1.0)
 var _custom_font := ""
+var _font_size := 14
 
 var _sb_btn_normal: StyleBoxFlat
 var _sb_btn_hover: StyleBoxFlat
@@ -358,7 +360,7 @@ func _trim_output() -> void:
 		output_rtl.remove_paragraph(0)
 
 func output_input(text: String) -> void: 
-	_append_formatted(text, "[font_size=14][color=#" + _secondary_text_clr.to_html(false) + "]> %s[/color][/font_size]")
+	_append_formatted(text, "[color=#" + _secondary_text_clr.to_html(false) + "]> %s[/color]")
 
 func output_error(text: String) -> void: 
 	_append_formatted(text, "[color=#" + _error_clr.to_html(false) + "]%s[/color]")
@@ -372,7 +374,7 @@ func output_callback(text: String, escape: bool = true) -> void:
 func _output_signal(signal_name: String, args: Array) -> void:
 	var arg_text := ", ".join(args.map(func(a): return str(a)))
 	var sig_hex := _signal_clr.to_html(false)
-	output_rtl.append_text("[font_size=14][color=#" + sig_hex + "]> Signal emitted: " + signal_name.replace("[", "[lb]") + "[/color][/font_size]\n")
+	output_rtl.append_text("[color=#" + sig_hex + "]> Signal emitted: " + signal_name.replace("[", "[lb]") + "[/color]\n")
 	output_rtl.append_text(arg_text.replace("[", "[lb]") + "\n")
 	_trim_output()
 
@@ -566,6 +568,11 @@ func set_custom_font(value: String) -> void:
 		if font:
 			_font_variation.base_font = font
 
+func set_font_size(value: int) -> void:
+	_font_size = maxi(value, 8)
+	if is_instance_valid(control):
+		control.theme.default_font_size = _font_size
+
 # ============ Helpers ============
 func _focus_input(clear: bool = false) -> void:
 	if clear:
@@ -721,7 +728,7 @@ func _generate_ui() -> void:
 	output_margin.add_child(output_rtl)
 	
 	# Input Container (InputLineEdit/AutocompleteLineEdit)
-	var input_container := Control.new()
+	input_container = MarginContainer.new()
 	input_container.name = "InputContainer"
 	input_container.size_flags_vertical = Control.SIZE_SHRINK_END
 	vbox.add_child(input_container)
@@ -750,9 +757,6 @@ func _generate_ui() -> void:
 	auto_line.add_theme_color_override("font_uneditable_color", Color.WHITE)
 	input_container.add_child(auto_line)
 	
-	# Set InputContaienr min_size
-	input_container.custom_minimum_size.y = input_line.get_combined_minimum_size().y
-	
 	# Resize Anchor
 	resize_anchor = Panel.new()
 	resize_anchor.name = "ResizeAnchor"
@@ -780,7 +784,7 @@ func _generate_theme() -> Theme:
 		_font_variation.base_font = font
 		_font_variation.spacing_glyph = _char_spacing
 		theme.default_font = _font_variation
-		theme.default_font_size = 14
+		theme.default_font_size = _font_size
 	
 	# BackgroundPanel Style (Custom Type Variation of Panel)
 	theme.add_type("BackgroundPanel")

@@ -93,6 +93,10 @@ var PLUGIN_SETTINGS := {
 	"dev_console/theme/custom_font": {
 		"default": "",
 		"info": {"type": TYPE_STRING, "hint": PROPERTY_HINT_FILE, "hint_string": "*.ttf,*.otf,*.woff,*.woff2,*.fnt,*.font,*.tres,*.res"}
+	},
+	"dev_console/theme/font_size": {
+		"default": 14,
+		"info": {"type": TYPE_INT, "hint": PROPERTY_HINT_RANGE, "hint_string": "8,16,1"}
 	}
 }
 

@@ -50,6 +50,7 @@ func _ready() -> void:
 		_console.set_char_spacing(character_spacing)
 		_console.set_resize_anchor_color(resize_anchor_color)
 		_console.set_custom_font(custom_font)
+		_console.set_font_size(font_size)
 		
 		for call in _pending_calls: call.call()
 		_pending_calls.clear()
@@ -276,3 +277,8 @@ var custom_font: String = ProjectSettings.get_setting("dev_console/theme/custom_
 	set(value):
 		custom_font = value
 		_defer_or_call(func(): _console.set_custom_font(value))
+
+var font_size: int = ProjectSettings.get_setting("dev_console/theme/font_size", 14):
+	set(value):
+		font_size = value
+		_defer_or_call(func(): _console.set_font_size(value))
