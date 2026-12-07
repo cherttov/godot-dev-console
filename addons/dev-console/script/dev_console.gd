@@ -127,6 +127,9 @@ func clear_output() -> void: _defer_or_call(func(): _console.clear_output())
 # ========== PROPERTIES ==========
 # Runtime 
 var visible := false:
+	get:
+		if _console_ready and is_instance_valid(_console): return _console.visible
+		return visible
 	set(value):
 		visible = value
 		_defer_or_call(func(): _console.visible = value)
