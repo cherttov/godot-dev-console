@@ -206,10 +206,10 @@ var input_background: Color = ProjectSettings.get_setting("dev_console/theme/inp
 		input_background = value
 		_defer_or_call(func(): _console.set_input_background(value))
 
-var corner_radius: int = ProjectSettings.get_setting("dev_console/theme/corner_radius", 0):
+var corner_radius: int = clampi(ProjectSettings.get_setting("dev_console/theme/corner_radius", 0), 0, 6):
 	set(value):
-		corner_radius = value
-		_defer_or_call(func(): _console.set_corner_radius(value))
+		corner_radius = clampi(value, 0, 6)
+		_defer_or_call(func(): _console.set_corner_radius(corner_radius))
 
 var primary_text: Color = ProjectSettings.get_setting("dev_console/theme/primary_text", Color(1.0, 1.0, 1.0, 1.0)):
 	set(value):
@@ -241,10 +241,10 @@ var selection_highlight: Color = ProjectSettings.get_setting("dev_console/theme/
 		selection_highlight = value
 		_defer_or_call(func(): _console.set_selection_highlight(value))
 
-var scrollbar_grabber_corner_radius: int = ProjectSettings.get_setting("dev_console/theme/scrollbar_grabber_corner_radius", 0):
+var scrollbar_grabber_corner_radius: int = clampi(ProjectSettings.get_setting("dev_console/theme/scrollbar_grabber_corner_radius", 0), 0, 6):
 	set(value):
-		scrollbar_grabber_corner_radius = value
-		_defer_or_call(func(): _console.set_scrollbar_grabber_corner_radius(value))
+		scrollbar_grabber_corner_radius = clampi(value, 0, 6)
+		_defer_or_call(func(): _console.set_scrollbar_grabber_corner_radius(scrollbar_grabber_corner_radius))
 
 var scrollbar_background: Color = ProjectSettings.get_setting("dev_console/theme/scrollbar_background", Color(0.0, 0.0, 0.0, 0.1)):
 	set(value):
@@ -261,15 +261,15 @@ var scrollbar_grabber_hover: Color = ProjectSettings.get_setting("dev_console/th
 		scrollbar_grabber_hover = value
 		_defer_or_call(func(): _console.set_scrollbar_grabber_hover(value))
 
-var line_spacing: int = ProjectSettings.get_setting("dev_console/theme/line_spacing", 2):
+var line_spacing: int = clampi(ProjectSettings.get_setting("dev_console/theme/line_spacing", 2), 0, 8):
 	set(value):
-		line_spacing = value
-		_defer_or_call(func(): _console.set_line_spacing(value))
+		line_spacing = clampi(value, 0, 8)
+		_defer_or_call(func(): _console.set_line_spacing(line_spacing))
 
-var character_spacing: int = ProjectSettings.get_setting("dev_console/theme/character_spacing", 0):
+var character_spacing: int = clampi(ProjectSettings.get_setting("dev_console/theme/character_spacing", 0), -2, 4):
 	set(value):
-		character_spacing = value
-		_defer_or_call(func(): _console.set_char_spacing(value))
+		character_spacing = clampi(value, -2, 4)
+		_defer_or_call(func(): _console.set_char_spacing(character_spacing))
 
 var resize_anchor_color: Color = ProjectSettings.get_setting("dev_console/theme/resize_anchor_color", Color(0.8, 0.8, 0.8, 1.0)):
 	set(value):
@@ -281,7 +281,7 @@ var custom_font: String = ProjectSettings.get_setting("dev_console/theme/custom_
 		custom_font = value
 		_defer_or_call(func(): _console.set_custom_font(value))
 
-var font_size: int = ProjectSettings.get_setting("dev_console/theme/font_size", 14):
+var font_size: int = clampi(ProjectSettings.get_setting("dev_console/theme/font_size", 14), 8, 16):
 	set(value):
-		font_size = value
-		_defer_or_call(func(): _console.set_font_size(value))
+		font_size = clampi(value, 8, 16)
+		_defer_or_call(func(): _console.set_font_size(font_size))
