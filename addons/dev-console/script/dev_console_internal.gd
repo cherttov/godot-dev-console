@@ -256,13 +256,14 @@ func _on_input_submitted(input: String) -> void:
 	# Calling callback & outputting result
 	if _commands.has(cmd_name):
 		var target: Callable = _commands[cmd_name]
-		var expected_args := target.get_argument_count()
 		
 		# Check if command callable is valid
 		if not target.is_valid():
 			output_error("ERROR: Command " + cmd_name + " is no longer valid")
 			_focus_input(true)
 			return
+		
+		var expected_args := target.get_argument_count()
 		
 		# Check if args passed match the function args
 		if parts.size() < expected_args:
@@ -420,7 +421,6 @@ func set_window_title(value: String) -> void:
 func set_use_default_commands(value: bool) -> void:
 	_use_def_cmds = value
 	_unload_def_commands()
-	if value: _load_def_commands()
 
 func set_use_command_history(value: bool) -> void:
 	_use_command_history = value
