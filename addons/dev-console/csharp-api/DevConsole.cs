@@ -152,15 +152,15 @@ public static class DevConsole
 	}
 
 	// Configuration
-	public static string TitleLabel
+	public static string WindowTitle
 	{
 		get
 		{
 			var console = GetConsole();
-			if (console != null) return console.Get("title_label").AsString();
-			return ProjectSettings.GetSetting("dev_console/configuration/title_label", "CONSOLE").AsString();
+			if (console != null) return console.Get("window_title").AsString();
+			return ProjectSettings.GetSetting("dev_console/configuration/window_title", "CONSOLE").AsString();
 		}
-		set => GetConsole()?.Set("title_label", value);
+		set => GetConsole()?.Set("window_title", value);
 	}
 
 	public static bool UseDefaultCommands
