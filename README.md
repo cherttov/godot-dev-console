@@ -8,11 +8,11 @@ An in-game developer console addon for Godot.
 2. Extract the `addons/dev-console` folder into your Godot project's `addons` directory.
 3. Enable the plugin in your Project Settings and restart the Godot Engine.
 
-## Configuration ##
+## Configuration & Customization ##
 After installation turn `OFF` and `ON` the plugin, this ensures the configuration settings load properly.
 > **Note:** Before updating or deleting the asset, turn it `OFF` in the **ProjectSettings > Plugins**
 
-By opening the `ProjectSettings` **(Project > Project Settings > General)** and scrolling down you can find the `DevConsole/Configuration` tab.  
+By opening the `ProjectSettings` **(Project > Project Settings > General)** and scrolling down you can find the `DevConsole/Configuration` and `DevConsole/Theme` tabs.  
 
 There will be the following parameters:
 |Parameter                        |Value Type           |
@@ -165,12 +165,12 @@ DevConsole.has_signal_connected(signal_name: String) -> bool;
 DevConsole.get_commands() -> Dictionary[String, Callable]; # => {"command_name": Callable}
 DevConsole.get_descriptions() -> Dictionary[String, String]; # => {"command_name": "description"}
 DevConsole.get_aliases() -> Dictionary[String, String]; # => {"alias": "command_name"}
-DevConsole.get_signals() -> Dictionary[String, Dictionary[String, Variant]]; # { "signal_name": { "signal": Signal, "callback": Callable } }
+DevConsole.get_signals() -> Dictionary[String, Variant]; # { "signal_name": { "signal": Signal, "callback": Callable } }
 
 # Other
-DevConsole.print_line(text: String) -> void; # Outputs white text to console
-DevConsole.print_warning(text: String) -> void; # Outputs orange text to console
-DevConsole.print_error(text: String) -> void; # Outputs red text to console
+DevConsole.print_line(text: String) -> void; # Outputs "primary" colored text to console
+DevConsole.print_warning(text: String) -> void; # Outputs "warning" colored text to console
+DevConsole.print_error(text: String) -> void; # Outputs "error" colored text to console
 
 DevConsole.clear_output() -> void; # Clears the console
 ```
@@ -180,7 +180,7 @@ DevConsole.clear_output() -> void; # Clears the console
 ```gdscript
 DevConsole.visible # bool
 
-DevConsole.title_label # String (default: "CONSOLE")
+DevConsole.window_title # String (default: "CONSOLE")
 DevConsole.use_default_commands # bool (default: true)
 DevConsole.use_command_history # bool (default: true)
 DevConsole.view_default_commands # bool (default: true)
@@ -262,7 +262,7 @@ public partial class Main : Node
 ```
 
 ### Other functions ###
-Almost identical to GDScript functions, but use `CamelCase` instead of `snake_case`
+Almost identical to GDScript functions, but use `PascalCase` instead of `snake_case`
 
 ## Default Commands ##
 |Command           |Functionality                                                                               |
