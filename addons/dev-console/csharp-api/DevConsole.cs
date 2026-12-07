@@ -384,6 +384,50 @@ public static class DevConsole
 		set => GetConsole()?.Set("selection_highlight", value);
 	}
 
+	public static int ScrollbarGrabberCornerRadius
+	{
+		get
+		{
+			var console = GetConsole();
+			if (console != null) return console.Get("scrollbar_grabber_corner_radius").AsInt32();
+			return ProjectSettings.GetSetting("dev_console/theme/scrollbar_grabber_corner_radius", 0).AsInt32();
+		}
+		set => GetConsole()?.Set("scrollbar_grabber_corner_radius", value);
+	}
+
+	public static Color ScrollbarBackground
+	{
+		get
+		{
+			var console = GetConsole();
+			if (console != null) return console.Get("scrollbar_background").AsColor();
+			return ProjectSettings.GetSetting("dev_console/theme/scrollbar_background", new Color(0f, 0f, 0f, 0.1f)).AsColor();
+		}
+		set => GetConsole()?.Set("scrollbar_background", value);
+	}
+
+	public static Color ScrollbarGrabberNormal
+	{
+		get
+		{
+			var console = GetConsole();
+			if (console != null) return console.Get("scrollbar_grabber_normal").AsColor();
+			return ProjectSettings.GetSetting("dev_console/theme/scrollbar_grabber_normal", new Color(0.4f, 0.4f, 0.4f, 0.6f)).AsColor();
+		}
+		set => GetConsole()?.Set("scrollbar_grabber_normal", value);
+	}
+
+	public static Color ScrollbarGrabberHover
+	{
+		get
+		{
+			var console = GetConsole();
+			if (console != null) return console.Get("scrollbar_grabber_hover").AsColor();
+			return ProjectSettings.GetSetting("dev_console/theme/scrollbar_grabber_hover", new Color(0.4f, 0.4f, 0.4f, 0.8f)).AsColor();
+		}
+		set => GetConsole()?.Set("scrollbar_grabber_hover", value);
+	}
+
 	public static int LineSpacing
 	{
 		get
