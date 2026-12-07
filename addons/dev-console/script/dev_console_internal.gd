@@ -474,21 +474,21 @@ func set_input_background(value: Color) -> void:
 	if _sb_input_bg: _sb_input_bg.bg_color = value
 
 func set_corner_radius(value: int) -> void:
-	_corner_radius = value
+	_corner_radius = clampi(value, 0, 6)
 	if _sb_header_bg:
-		_sb_header_bg.corner_radius_top_left = value
-		_sb_header_bg.corner_radius_top_right = value
+		_sb_header_bg.corner_radius_top_left = _corner_radius
+		_sb_header_bg.corner_radius_top_right = _corner_radius
 	if _sb_input_bg:
-		_sb_input_bg.corner_radius_bottom_left = value
-		_sb_input_bg.corner_radius_bottom_right = value
+		_sb_input_bg.corner_radius_bottom_left = _corner_radius
+		_sb_input_bg.corner_radius_bottom_right = _corner_radius
 	if _sb_resize_anchor:
-		_sb_resize_anchor.corner_radius_bottom_right = value
+		_sb_resize_anchor.corner_radius_bottom_right = _corner_radius
 	if _sb_btn_normal:
-		_sb_btn_normal.corner_radius_top_right = value
+		_sb_btn_normal.corner_radius_top_right = _corner_radius
 	if _sb_btn_hover:
-		_sb_btn_hover.corner_radius_top_right = value
+		_sb_btn_hover.corner_radius_top_right = _corner_radius
 	if _sb_btn_pressed:
-		_sb_btn_pressed.corner_radius_top_right = value
+		_sb_btn_pressed.corner_radius_top_right = _corner_radius
 
 func set_primary_text_color(value: Color) -> void:
 	_primary_text_clr = value
@@ -526,7 +526,7 @@ func set_selection_highlight(value: Color) -> void:
 		control.theme.set_color("selection_color", "RichTextLabel", value)
 
 func set_scrollbar_grabber_corner_radius(value: int) -> void:
-	_scrollbar_grabber_corner_radius = maxi(value, 0)
+	_scrollbar_grabber_corner_radius = clampi(value, 0, 6)
 	for sb in [_sb_grabber, _sb_grabber_hl]:
 		if sb:
 			sb.corner_radius_top_left = _scrollbar_grabber_corner_radius
@@ -547,14 +547,14 @@ func set_scrollbar_grabber_hover(value: Color) -> void:
 	if _sb_grabber_hl: _sb_grabber_hl.bg_color = value
 
 func set_line_spacing(value: int) -> void:
-	_line_spacing = maxi(value, 0)
+	_line_spacing = clampi(value, 0, 8)
 	if is_instance_valid(control):
 		control.theme.set_constant("line_separation", "RichTextLabel", _line_spacing)
 
 func set_char_spacing(value: int) -> void:
-	_char_spacing = value
+	_char_spacing = clampi(value, -2, 4)
 	if _font_variation:
-		_font_variation.spacing_glyph = value
+		_font_variation.spacing_glyph = _char_spacing
 
 func set_resize_anchor_color(value: Color) -> void:
 	_resize_anchor_clr = value
@@ -569,7 +569,7 @@ func set_custom_font(value: String) -> void:
 			_font_variation.base_font = font
 
 func set_font_size(value: int) -> void:
-	_font_size = maxi(value, 8)
+	_font_size = clampi(value, 8, 16)
 	if is_instance_valid(control):
 		control.theme.default_font_size = _font_size
 
