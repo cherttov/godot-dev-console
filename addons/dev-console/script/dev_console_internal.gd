@@ -421,6 +421,11 @@ func set_window_title(value: String) -> void:
 func set_use_default_commands(value: bool) -> void:
 	_use_def_cmds = value
 	_unload_def_commands()
+	if value:
+		_load_def_commands()
+	else:
+		for alias in _aliases.keys():
+			if _aliases[alias] in DEF_COMMANDS: _aliases.erase(alias)
 
 func set_use_command_history(value: bool) -> void:
 	_use_command_history = value
