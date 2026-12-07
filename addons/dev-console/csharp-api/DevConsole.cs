@@ -24,14 +24,13 @@ public static class DevConsole
 
 		if (Engine.GetMainLoop() is SceneTree tree)
 		{
-			_gdConsole = tree.Root.GetNode<Node>("DevConsole");
+			_gdConsole = tree.Root.GetNodeOrNull<Node>("DevConsole");
 
 			if (_gdConsole == null && !_missingReported)
 			{
 				_missingReported = true;
 				GD.PushError("Failed to find DevConsole autoload. Check project settings.");
 			}
-
 		}
 
 		return _gdConsole;
@@ -312,8 +311,8 @@ public static class DevConsole
 		get
 		{
 			var console = GetConsole();
-			if (console != null) return console.Get("corner_radius").AsInt16();
-			return ProjectSettings.GetSetting("dev_console/theme/corner_radius", 0).AsInt16();
+			if (console != null) return console.Get("corner_radius").AsInt32();
+			return ProjectSettings.GetSetting("dev_console/theme/corner_radius", 0).AsInt32();
 		}
 		set => GetConsole()?.Set("corner_radius", value);
 	}
